@@ -1,0 +1,61 @@
+{
+  "services": {
+    "frontend": {
+      "status": "healthy",
+      "error_rate": 0.02,
+      "logs": [
+        "[INFO] 2026-06-20T12:00:00Z Frontend listening on port 80",
+        "[INFO] 2026-06-20T12:00:05Z HTTP GET /index - 200 OK",
+        "[INFO] 2026-06-20T12:00:10Z HTTP POST /checkout - success"
+      ],
+      "dependencies": [
+        "payment-api"
+      ]
+    },
+    "payment-api": {
+      "status": "healthy",
+      "error_rate": 0.01,
+      "logs": [
+        "[INFO] 2026-06-20T12:00:00Z Payment API listening on port 8080",
+        "[INFO] 2026-06-20T12:00:08Z Processing payment for tx_94827",
+        "[INFO] 2026-06-20T12:00:09Z Payment authorized successfully"
+      ],
+      "dependencies": [
+        "auth-api",
+        "cache"
+      ]
+    },
+    "auth-api": {
+      "status": "healthy",
+      "error_rate": 0.005,
+      "logs": [
+        "[INFO] 2026-06-20T12:00:00Z Auth API listening on port 8081",
+        "[INFO] 2026-06-20T12:00:08Z Token request received for user_12",
+        "[INFO] 2026-06-20T12:00:08Z JWT generated successfully"
+      ],
+      "dependencies": [
+        "database"
+      ]
+    },
+    "database": {
+      "status": "healthy",
+      "error_rate": 0.0,
+      "logs": [
+        "[INFO] 2026-06-20T12:00:00Z Database started on port 5432",
+        "[INFO] 2026-06-20T12:00:08Z Query executed: SELECT * FROM users WHERE id = $1",
+        "[INFO] 2026-06-20T12:00:09Z Query executed: INSERT INTO transactions (id, status) VALUES ($1, $2)"
+      ],
+      "dependencies": []
+    },
+    "cache": {
+      "status": "healthy",
+      "error_rate": 0.001,
+      "logs": [
+        "[INFO] 2026-06-20T12:00:00Z Cache started on port 6379",
+        "[INFO] 2026-06-20T12:00:05Z Cache hit for key 'session:active'",
+        "[INFO] 2026-06-20T12:00:10Z Cache set key 'user:12:profile'"
+      ],
+      "dependencies": []
+    }
+  }
+}

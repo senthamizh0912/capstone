@@ -1,0 +1,6 @@
+{
+  "venvPath": ".",
+  "venv": "venv",
+  "include": ["d:/Capstone"],
+  "extraPaths": ["d:/Capstone"]
+}
